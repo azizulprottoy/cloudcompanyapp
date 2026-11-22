@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 import 'app/app.dart';
@@ -10,6 +11,7 @@ import 'features/notifications/controller/notification_center.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load();
   // Same start-up order as Kaj Ache: storage first, then services that read it.
   await Get.putAsync(() => LocalStorageService().init());
   await Get.putAsync(() => SecureStorageService().init());

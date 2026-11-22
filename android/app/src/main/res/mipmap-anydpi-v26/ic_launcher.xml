@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The wordmark is wide/short, so it needs most of the tile to read clearly —
+  inset dropped from flutter_launcher_icons' default 16% to 14%. Re-running
+  `dart run flutter_launcher_icons` regenerates this file from its template
+  and resets the inset back to 16%; reapply this change after any re-run.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <background android:drawable="@color/ic_launcher_background"/>
+  <foreground>
+      <inset
+          android:drawable="@drawable/ic_launcher_foreground"
+          android:inset="14%" />
+  </foreground>
+</adaptive-icon>
