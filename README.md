@@ -17,7 +17,7 @@ flutter run --dart-define=API_URL=http://10.0.2.2:5050 --dart-define=WS_URL=ws:/
 flutter test test/live_api_smoke_test.dart    # read-only checks against the live API
 ```
 
-Android application ID and iOS bundle ID: `cc.cloudcompany.app`.
+Android application ID: `app.cloudcompany.cc`. iOS bundle ID: `cc.cloudcompany.app`.
 
 ## Structure (same as Kaj Ache)
 

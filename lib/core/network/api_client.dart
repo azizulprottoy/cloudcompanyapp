@@ -1,14 +1,15 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart' hide Response, FormData;
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../auth/session_service.dart';
 import '../storage/secure_storage_service.dart';
 import '../utils/app_constants.dart';
 
 /// Single Dio instance for the whole app (same shape as Kaj Ache's client).
+/// Relies on [TrustedCertHttpOverrides] being installed first (see main.dart)
+/// for our host's cert to validate on every device.
 class ApiClient {
   ApiClient._();
 
@@ -27,7 +28,13 @@ class ApiClient {
     );
     dio.interceptors.addAll([
       _AuthInterceptor(),
-      if (kDebugMode) _LogInterceptor(),
+      if (kDebugMode)
+        PrettyDioLogger(
+          requestHeader: true,
+          requestBody: true,
+          responseBody: true,
+          compact: false,
+        ),
     ]);
     return dio;
   }
@@ -71,40 +78,5 @@ class _AuthInterceptor extends Interceptor {
       SessionService.to.expire();
     }
     handler.next(err);
-  }
-}
-
-class _LogInterceptor extends Interceptor {
-  String _short(dynamic data) {
-    if (data == null) return '';
-    String text;
-    try {
-      text = data is String ? data : jsonEncode(data);
-    } catch (_) {
-      text = data.toString();
-    }
-    return text.length > 600 ? '${text.substring(0, 600)}…' : text;
-  }
-
-  @override
-  void onRequest(RequestOptions o, RequestInterceptorHandler h) {
-    debugPrint(
-      '→ ${o.method} ${o.uri} ${o.data is FormData ? '[multipart]' : _short(o.data)}',
-    );
-    h.next(o);
-  }
-
-  @override
-  void onResponse(Response r, ResponseInterceptorHandler h) {
-    debugPrint('← ${r.statusCode} ${r.requestOptions.uri} ${_short(r.data)}');
-    h.next(r);
-  }
-
-  @override
-  void onError(DioException e, ErrorInterceptorHandler h) {
-    debugPrint(
-      '✕ ${e.response?.statusCode ?? e.type.name} ${e.requestOptions.uri} ${_short(e.response?.data)}',
-    );
-    h.next(e);
   }
 }
