@@ -13,6 +13,7 @@ class ApiEndpoints {
   static const resetPassword = '/forgot-password/reset-password';
 
   // ── Public content ──────────────────────────────────────────────────────────
+  static const appVersion = '/app-version';
   static const homeCritical = '/home/critical';
   static const homeSecondary = '/home/secondary';
   static const packages = '/packages';
